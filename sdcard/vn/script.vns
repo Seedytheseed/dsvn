@@ -1,0 +1,61 @@
+# Demo script for the DS VN Engine (original content).
+label start
+set trust 0
+bg street
+music calm
+say |Evening on Lantern Street. The festival lights are just coming on.
+show ren ren_calm 100
+say Ren|You're late. I almost left without you.
+show kei kei_calm 190
+say Kei|Hey, don't be so hard on them. We only just got here ourselves.
+choice
+opt Sorry, the train was packed. | late_sorry
+opt I wanted to see the lights come on. | late_lights
+endchoice
+
+label late_sorry
+add trust 1
+say Ren|Hmph. Fine. Apology accepted.
+jump park_scene
+
+label late_lights
+add trust 2
+show ren ren_smile
+say Ren|...That's actually kind of sweet.
+jump park_scene
+
+label park_scene
+bg park
+show ren ren_calm 80
+show kei kei_smile 176
+say Kei|Before the fireworks: the festival poetry stand! Pick words and we'll see who you click with.
+poem 5
+shake 20 4
+cmp sPoint >= nPoint ren_route
+jump kei_route
+
+label ren_route
+add trust 1
+say Ren|Your words felt a lot like mine, you know.
+jump finale
+
+label kei_route
+say Kei|Ha! Your words felt a lot like mine.
+jump finale
+
+label finale
+flash 30
+if trust 3 warm_end
+cmp trust >= 2 warm_end
+jump cool_end
+
+label warm_end
+show ren ren_smile
+say Ren|Thanks for coming tonight. Really.
+say |The first fireworks bloom overhead. GOOD ENDING.
+end
+
+label cool_end
+say Ren|Well. Maybe next year you'll be on time.
+say |The fireworks start without you noticing. NORMAL ENDING.
+end
