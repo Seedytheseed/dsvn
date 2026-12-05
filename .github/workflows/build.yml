@@ -1,0 +1,16 @@
+name: Build NDS
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make sure NDS libs are installed
+        run: dkp-pacman -S --noconfirm --needed nds-dev || true
+      - name: Build
+        run: make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsvn-nds
+          path: dsvn.nds
