@@ -10,7 +10,6 @@ SOURCES  := source
 INCLUDES := include
 
 export GAME_TITLE     := DS VN Engine
-export GAME_ICON := $(CURDIR)/icon.bmp
 export GAME_SUBTITLE1 := Visual novel player
 export GAME_SUBTITLE2 := Needs /vn/ on SD card
 
@@ -25,6 +24,7 @@ LIBDIRS  := $(LIBNDS)
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 export OUTPUT  := $(CURDIR)/$(TARGET)
+export GAME_ICON := $(CURDIR)/icon.bmp
 export VPATH   := $(foreach dir,$(SOURCES),$(CURDIR)/$(dir))
 export DEPSDIR := $(CURDIR)/$(BUILD)
 export CFILES  := $(foreach dir,$(SOURCES),$(notdir $(wildcard $(dir)/*.c)))
