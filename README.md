@@ -1,4 +1,4 @@
-# DS VN Engine v2
+# DS VN Engine v2 (MADE WITH CLAUDE CODE)
 
 Visual novel player for Nintendo DS / DSi homebrew + a converter for your own Ren'Py games.
 Includes an original demo story (music, 2 characters on screen, poem minigame, effects).
